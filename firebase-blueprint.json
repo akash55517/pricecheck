@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "SavedProduct": {
+      "title": "SavedProduct",
+      "description": "User's saved e-commerce product for price drop tracking.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier of the saved product item."
+        },
+        "productName": {
+          "type": "string",
+          "description": "The display name of the identified product."
+        },
+        "brand": {
+          "type": "string",
+          "description": "Brand of the product."
+        },
+        "lowPrice": {
+          "type": "number",
+          "description": "Lowest recorded price in Rupees."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Product visual thumbnail link."
+        },
+        "sitesCount": {
+          "type": "number",
+          "description": "Number of comparison sites tracked."
+        },
+        "savedAt": {
+          "type": "string",
+          "description": "ISO or local timestamp string when item was added."
+        },
+        "priceAlertEnabled": {
+          "type": "boolean",
+          "description": "True if the user enabled email drop notices."
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the owning user."
+        }
+      },
+      "required": ["id", "productName", "brand", "lowPrice", "savedAt", "userId"]
+    },
+    "SearchHistoryItem": {
+      "title": "SearchHistoryItem",
+      "description": "User's previous text search or vision detection logs.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique history item ID."
+        },
+        "query": {
+          "type": "string",
+          "description": "The text search query or vision detection product label."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Formatted search time."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether the search originated from a camera multimodal snapshot."
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the owning user."
+        }
+      },
+      "required": ["id", "query", "timestamp", "hasImage", "userId"]
+    }
+  },
+  "firestore": {
+    "users/{userId}/saved/{productId}": {
+      "schema": "SavedProduct",
+      "description": "Stored watchlist monitoring item collections."
+    },
+    "users/{userId}/history/{historyId}": {
+      "schema": "SearchHistoryItem",
+      "description": "Pre-searched history queries sync."
+    }
+  }
+}

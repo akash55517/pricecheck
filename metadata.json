@@ -1,0 +1,6 @@
+{
+  "name": "PriceCheck",
+  "description": "AI-powered product price comparison platform. Upload or scan physical products using camera and compare prices instantly across Indian e-commerce sites.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
